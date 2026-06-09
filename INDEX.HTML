@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 Mathematics Comprehensive Assessment</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for rendering LaTeX-style Math formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <style>
+        /* Custom scrollbar styling for a premium feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Custom highlight classes */
+        .option-correct {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+        }
+        .option-incorrect {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex justify-between items-center flex-wrap gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 text-white p-2.5 rounded-xl shadow-md shadow-blue-200">
+                    <i class="fa-solid fa-calculator text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Grade 7 Mathematics</h1>
+                    <p class="text-xs text-slate-500 font-medium">Units 5, 6, & 7 Assessment</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <!-- Standard requested Timer Code -->
+                <div id="timer" style="text-align: right; font-weight: bold; color: #e74c3c; padding: 10px;" class="bg-rose-50 border border-rose-100 rounded-lg px-3 py-1 text-sm sm:text-base"> 
+                    Time: 90m 
+                </div>
+                
+                <!-- Voice Settings -->
+                <button id="voice-toggle-btn" onclick="toggleVoiceSetting()" class="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-1.5 text-xs sm:text-sm font-medium" title="Toggle Narrator Auto-Read">
+                    <i id="voice-icon" class="fa-solid fa-volume-xmark text-rose-500"></i>
+                    <span class="hidden sm:inline">Narrator (UK)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col">
+        
+        <!-- ================= START SCREEN ================= -->
+        <div id="start-screen" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xl max-w-2xl mx-auto my-auto w-full transition-all duration-300 transform">
+            <div class="text-center mb-8">
+                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider">Comprehensive Exam</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Ready to Begin?</h2>
+                <p class="text-slate-500 mt-2 text-sm sm:text-base">Please fill in your authentic details below to initiate your math assessment session.</p>
+            </div>
+
+            <!-- Validation alerts -->
+            <div id="start-error-alert" class="hidden mb-4 p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-sm flex items-center gap-2">
+                <i class="fa-solid fa-circle-exclamation text-rose-500"></i>
+                <span id="start-error-msg">Please enter both your Full Name and Student ID.</span>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="student-name" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Student Full Name</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" id="student-name" placeholder="E.g. Abebe Kebede" class="pl-10 w-full rounded-xl border border-slate-200 p-3 text-slate-950 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="student-id" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Student ID Number</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                            <i class="fa-solid fa-id-card"></i>
+                        </span>
+                        <input type="text" id="student-id" placeholder="E.g. G7-98421" class="pl-10 w-full rounded-xl border border-slate-200 p-3 text-slate-950 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all outline-none">
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 mt-2">
+                    <div class="font-bold text-slate-800 mb-1">Assessment Summary & Instructions:</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-hashtag text-blue-600"></i> Total Items: <strong>60 items</strong> (Matching, True/False, Multiple Choice)</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-clock text-blue-600"></i> Time Limit: <strong>90 minutes</strong></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-bullseye text-blue-600"></i> Auto-grading & instant detailed bilingual explanations (English & Amharic) after selections!</div>
+                </div>
+
+                <button onclick="startAssessment()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-xl shadow-lg shadow-blue-200 hover:shadow-xl hover:shadow-blue-300 transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2 mt-6">
+                    <span>Start Exam Now</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= EXAM WORKSPACE SCREEN ================= -->
+        <div id="exam-screen" class="hidden flex-grow flex flex-col gap-6">
+            
+            <!-- Quick Progress Bar & Status -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex justify-between items-center flex-wrap gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold uppercase bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md" id="section-badge">Part I</span>
+                    <span class="text-sm font-semibold text-slate-800" id="progress-text">Question 1 of 60</span>
+                </div>
+                <div class="flex-grow max-w-md bg-slate-100 rounded-full h-2">
+                    <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="narrateCurrentItem()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs font-medium text-slate-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-volume-high text-blue-600"></i>
+                        <span>Speak Question</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Layout with Question Column & Jump Map Column -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start flex-grow">
+                
+                <!-- Left: Question Card (3 cols on desktop) -->
+                <div class="lg:col-span-3 flex flex-col gap-6">
+                    <div id="question-card" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm relative min-h-[300px] flex flex-col justify-between">
+                        
+                        <!-- Question content -->
+                        <div>
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="text-xs font-bold text-blue-600 tracking-widest uppercase mb-1" id="question-meta">Part I: Matching Item 1</div>
+                                <div id="status-bubble" class="hidden px-2.5 py-0.5 text-xs font-bold rounded-full">Correct</div>
+                            </div>
+                            
+                            <!-- Question Body text -->
+                            <div class="text-base sm:text-lg font-semibold text-slate-900 mt-2 mb-6 leading-relaxed tex2jax_process" id="question-text">
+                                Question text goes here...
+                            </div>
+
+                            <!-- Options Container -->
+                            <div id="options-container" class="space-y-3">
+                                <!-- Options dynamically rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Explanations Box (Initially hidden, revealed on instant feedback trigger) -->
+                        <div id="explanation-box" class="hidden mt-8 p-5 bg-slate-50 border border-slate-200 rounded-2xl animate-fade-in">
+                            <div class="flex items-center gap-2 font-bold text-slate-800 text-sm border-b border-slate-200 pb-2 mb-3">
+                                <i class="fa-solid fa-lightbulb text-yellow-500"></i>
+                                <span>Explanation / ማብራሪያ</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">English Explanation</span>
+                                    <p class="text-sm text-slate-700 leading-relaxed tex2jax_process" id="explanation-en">English explanation goes here.</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">የአማርኛ ማብራሪያ</span>
+                                    <p class="text-sm text-slate-700 leading-relaxed tex2jax_process" id="explanation-am">Amharic explanation goes here.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Bar inside Question Card -->
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-6 mt-8 flex-wrap gap-3">
+                            <button id="btn-back" onclick="previousQuestion()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 hover:text-slate-900 transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Back</span>
+                            </button>
+
+                            <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors flex items-center gap-2">
+                                <span>Skip / Next</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Side Question Jump Map (1 col on desktop) -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <span class="font-bold text-slate-900 text-sm">Question Navigation Map</span>
+                        <span class="text-xs text-slate-500 font-medium" id="answered-badge">0 / 60 answered</span>
+                    </div>
+
+                    <div class="grid grid-cols-5 gap-1.5 max-h-[320px] overflow-y-auto pr-1" id="jump-map-grid">
+                        <!-- 60 question buttons dynamically rendered -->
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4 space-y-3">
+                        <div class="grid grid-cols-2 gap-2 text-xs text-slate-500 font-medium">
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span>Current</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-green-500 inline-block"></span>Answered</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span>Skipped</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200 inline-block"></span>Unvisited</div>
+                        </div>
+
+                        <!-- Large Finish & Submit Button -->
+                        <button onclick="triggerSubmitConfirmation()" class="w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-100 transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Submit Exam</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CONFIRMATION MODAL ================= -->
+        <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[100] flex justify-center items-center p-4">
+            <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl animate-scale-up space-y-5">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-4">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Are you absolutely sure?</h3>
+                    <p class="text-slate-500 text-sm mt-2" id="confirm-modal-warning">You are about to finish and submit your mathematics assessment. You have answered X of 60 questions.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-500 border border-slate-100 space-y-1">
+                    <div><strong>Student Name:</strong> <span id="confirm-student-name">-</span></div>
+                    <div><strong>Student ID:</strong> <span id="confirm-student-id">-</span></div>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="closeConfirmationModal()" class="flex-1 py-3 border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl transition-colors">
+                        Cancel
+                    </button>
+                    <button onclick="finishAssessment()" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-lg shadow-emerald-100 transition-colors">
+                        Yes, Submit Exam
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SCOREBOARD & RESULTS / DASHBOARD SCREEN ================= -->
+        <div id="result-screen" class="hidden flex-grow flex flex-col gap-6">
+            
+            <!-- Result Splash Box -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm text-center max-w-4xl mx-auto w-full">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Assessment Successfully Completed</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-4">Well Done, <span id="result-display-name">Student</span>!</h2>
+                <p class="text-slate-500 mt-1" id="result-display-id">ID: G7-98421</p>
+
+                <!-- Big Circular Score Display -->
+                <div class="relative w-44 h-44 mx-auto my-8 flex items-center justify-center">
+                    <!-- Progress Circle Backing -->
+                    <svg class="absolute inset-0 w-full h-full transform -rotate-90">
+                        <circle cx="88" cy="88" r="76" stroke="#f1f5f9" stroke-width="12" fill="transparent"/>
+                        <circle id="score-circle-progress" cx="88" cy="88" r="76" stroke="#10b981" stroke-width="12" fill="transparent" stroke-dasharray="477.5" stroke-dashoffset="477.5" class="transition-all duration-1000 ease-out"/>
+                    </svg>
+                    <div class="text-center z-10">
+                        <span class="text-4xl font-extrabold text-slate-900" id="result-percent">0%</span>
+                        <p class="text-xs text-slate-500 font-bold tracking-wider uppercase mt-1" id="result-raw">0 / 60 Correct</p>
+                    </div>
+                </div>
+
+                <!-- Score statistics badges -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                    <div class="bg-slate-50 border border-slate-100 p-3 rounded-2xl">
+                        <span class="text-xs font-bold text-slate-400 block uppercase tracking-wider">Passed status</span>
+                        <span class="text-sm font-bold mt-1 inline-block px-2.5 py-0.5 rounded-full" id="result-pass-status">PASS</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-3 rounded-2xl">
+                        <span class="text-xs font-bold text-slate-400 block uppercase tracking-wider">Time Remaining</span>
+                        <span class="text-sm font-bold text-slate-800 mt-1 inline-block" id="result-time-taken">84m 12s</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-3 rounded-2xl">
+                        <span class="text-xs font-bold text-slate-400 block uppercase tracking-wider">Attempted</span>
+                        <span class="text-sm font-bold text-slate-800 mt-1 inline-block" id="result-attempted">58 / 60</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-3 rounded-2xl">
+                        <span class="text-xs font-bold text-slate-400 block uppercase tracking-wider">Wrong Answers</span>
+                        <span class="text-sm font-bold text-rose-600 mt-1 inline-block" id="result-wrong-count">0</span>
+                    </div>
+                </div>
+
+                <!-- Call To Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-10 max-w-xl mx-auto border-t border-slate-100 pt-8">
+                    <!-- Email submission to mesayferedegn2@gmail.com -->
+                    <button onclick="sendScoresByEmail()" class="w-full sm:flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-blue-200 transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Email Results to Teacher</span>
+                    </button>
+                    <!-- Review Questions Anchor button -->
+                    <a href="#comprehensive-review-section" class="w-full sm:flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-6 rounded-xl transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Detailed Review Below</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Detailed Teacher Notification / Saved Dashboard Log -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-4 flex-wrap justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-users-gear text-xl text-blue-600"></i>
+                        <h3 class="text-lg font-bold text-slate-900">Teacher Notification & Grade Log</h3>
+                    </div>
+                    <span class="text-xs font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Simulated Storage Sandbox</span>
+                </div>
+                <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+                    This sandbox log records all graded submissions on this device. You can verify and export performance indicators to external storage.
+                </p>
+
+                <!-- Simulated Local Database table -->
+                <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                    <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                        <thead class="bg-slate-50 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            <tr>
+                                <th class="px-6 py-3.5">Student Details</th>
+                                <th class="px-6 py-3.5">Assessment Key Metrics</th>
+                                <th class="px-6 py-3.5">Performance Status</th>
+                                <th class="px-6 py-3.5">Submission Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-grade-log-body" class="divide-y divide-slate-200 text-slate-700 bg-white">
+                            <!-- Dynamic grades row insertions -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Comprehensive Question by Question Educational Review Panel -->
+            <div id="comprehensive-review-section" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-bold text-slate-900">Comprehensive Item-by-Item Review</h3>
+                    <p class="text-sm text-slate-500 mt-1">Check your answers against the official key, and read detailed bilingual explanations.</p>
+                </div>
+
+                <div class="space-y-6" id="review-items-container">
+                    <!-- Complete 60 question items review rendered here dynamically -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-400 font-medium">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 Grade 7 Mathematics Comprehensive Assessment Portal. All Rights Reserved.</p>
+            <p class="mt-1">Designed by Instructional Designers & Web Developers to support comprehensive high-level diagnostics.</p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // GLOBAL ASSESSMENT STATE DATA
+        const EXAM_DURATION_MINUTES = 90;
+        let examTimeRemainingSeconds = EXAM_DURATION_MINUTES * 60;
+        let timerInterval = null;
+        let currentQuestionIndex = 0;
+        let voiceSynthesizerEnabled = false; // Off by default as required for clean starting
+        let studentProfile = { name: '', id: '' };
+
+        // Answer and visited status map
+        // values inside answers: selected indices/string values corresponding to each item
+        let studentAnswers = Array(60).fill(null);
+        let visitedStatus = Array(60).fill(false); // false (unvisited), true (visited)
+
+        // The Email address specified in technical preferences
+        const TEACHER_EMAIL = "mesayferedegn2@gmail.com";
+
+        // COMPLETE 60 ITEMS DATA STRUCTURE
+        // Cleanly structured matching the PDF with correct answers & premium explanations (En & Am)
+        const ASSESSMENT_DATA = [
+            // --- PART I: MATCHING ITEMS (1 - 8) ---
+            {
+                id: 1,
+                part: "Part I: Matching Items",
+                text: "A simple closed plane figure made of three line segments.",
+                type: "matching",
+                choices: [
+                    { value: "A", text: "Isosceles Trapezium" },
+                    { value: "B", text: "$P=2(b+h)$" },
+                    { value: "C", text: "Triangle" },
+                    { value: "D", text: "Rhombus" },
+                    { value: "E", text: "Mode" },
+                    { value: "F", text: "Trapezium" },
+                    { value: "G", text: "Congruent Figures" },
+                    { value: "H", text: "Range" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "A triangle is defined as a simple closed 2D geometric shape containing exactly three straight line segments (edges).",
+                explanationAm: "ባለሦስት ጎን (ትሪያንግል) በትክክል በሦስት ቀጥተኛ መስመሮች የተሠራ ዝግ የጂኦሜትሪ ምስል ተብሎ ይገለጻል።"
+            },
+            {
+                id: 2,
+                part: "Part I: Matching Items",
+                text: "A quadrilateral with exactly one pair of opposite sides parallel.",
+                type: "matching",
+                choices: [
+                    { value: "A", text: "Isosceles Trapezium" },
+                    { value: "B", text: "$P=2(b+h)$" },
+                    { value: "C", text: "Triangle" },
+                    { value: "D", text: "Rhombus" },
+                    { value: "E", text: "Mode" },
+                    { value: "F", text: "Trapezium" },
+                    { value: "G", text: "Congruent Figures" },
+                    { value: "H", text: "Range" }
+                ],
+                correctAnswer: "F",
+                explanationEn: "A trapezium is a quadrilateral possessing precisely one pair of parallel opposite sides.",
+                explanationAm: "ትራፔዚየም በትክክል አንድ ጥንድ ትይዩ ተቃራኒ ጎኖች ያሉት ባለአራት ጎን የጂኦሜትሪ ምስል ነው።"
+            },
+            {
+                id: 3,
+                part: "Part I: Matching Items",
+                text: "A parallelogram in which all four sides are congruent.",
+                type: "matching",
+                choices: [
+                    { value: "A", text: "Isosceles Trapezium" },
+                    { value: "B", text: "$P=2(b+h)$" },
+                    { value: "C", text: "Triangle" },
+                    { value: "D", text: "Rhombus" },
+                    { value: "E", text: "Mode" },
+                    { value: "F", text: "Trapezium" },
+                    { value: "G", text: "Congruent Figures" },
+                    { value: "H", text: "Range" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "A rhombus is a specific type of parallelogram where all four sides are equal in length.",
+                explanationAm: "ሮምበስ ማለት አራቱም ጎኖቹ እኩል ርዝመት ያላቸው ባለአራት ጎን ትይዩ ምስል (ፓራሌሎግራም) ነው።"
+            },
+            {
+                id: 4,
+                part: "Part I: Matching Items",
+                text: "The formula used to find the perimeter of a rectangle.",
+                type: "matching",
+                choices: [
+                    { value: "A", text: "Isosceles Trapezium" },
+                    { value: "B", text: "$P=2(b+h)$" },
+                    { value: "C", text: "Triangle" },
+                    { value: "D", text: "Rhombus" },
+                    { value: "E", text: "Mode" },
+                    { value: "F", text: "Trapezium" },
+                    { value: "G", text: "Congruent Figures" },
+                    { value: "H", text: "Range" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "The perimeter of a rectangle is the total distance around it, calculated by doubling the sum of the base ($b$) and height ($h$): $P = 2(b+h)$.",
+                explanationAm: "የሬክታንግል ዙሪያ በጎኖቹ ርዝመት ዙሪያ ያለውን ጠቅላላ ርቀት የሚለካ ሲሆን ይህም ቤዝ ($b$) እና ከፍታ ($h$) ተደምረው በሁለት ተባዝተው ይሰላሉ: $P=2(b+h)$።"
+            },
+            {
+                id: 5,
+                part: "Part I: Matching Items",
+                text: "A trapezium whose non-parallel sides (legs) are equal in length.",
+                type: "matching",
+                choices: [
+                    { value: "A", text: "Isosceles Trapezium" },
+                    { value: "B", text: "$P=2(b+h)$" },
+                    { value: "C", text: "Triangle" },
+                    { value: "D", text: "Rhombus" },
+                    { value: "E", text: "Mode" },
+                    { value: "F", text: "Trapezium" },
+                    { value: "G", text: "Congruent Figures" },
+                    { value: "H", text: "Range" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "When the non-parallel sides of a trapezium are equal in length, it is classified as an isosceles trapezium.",
+                explanationAm: "በትራፔዚየም ውስጥ ትይዩ ያልሆኑት ጎኖች (እግሮች) እኩል ርዝመት ካላቸው አይሶሴሌስ ትራፔዚየም ይባላል።"
+            },
+            {
+                id: 6,
+                part: "Part I: Matching Items",
+                text: "Two geometric figures that have exactly the same shape and size.",
+                type: "matching",
+                choices: [
+                    { value: "A", text: "Isosceles Trapezium" },
+                    { value: "B", text: "$P=2(b+h)$" },
+                    { value: "C", text: "Triangle" },
+                    { value: "D", text: "Rhombus" },
+                    { value: "E", text: "Mode" },
+                    { value: "F", text: "Trapezium" },
+                    { value: "G", text: "Congruent Figures" },
+                    { value: "H", text: "Range" }
+                ],
+                correctAnswer: "G",
+                explanationEn: "Congruent figures are identical in shape and size; they can perfectly coincide with each other.",
+                explanationAm: "ተስማሚ ምስሎች (Congruent Figures) በትክክል ተመሳሳይ ቅርፅና መጠን ያላቸው፣ አንዱ በሌላው ላይ ሲቀመጥ ሙሉ በሙሉ የሚገጣጠሙ ናቸው።"
+            },
+            {
+                id: 7,
+                part: "Part I: Matching Items",
+                text: "The value or data point that occurs most frequently in a given data set.",
+                type: "matching",
+                choices: [
+                    { value: "A", text: "Isosceles Trapezium" },
+                    { value: "B", text: "$P=2(b+h)$" },
+                    { value: "C", text: "Triangle" },
+                    { value: "D", text: "Rhombus" },
+                    { value: "E", text: "Mode" },
+                    { value: "F", text: "Trapezium" },
+                    { value: "G", text: "Congruent Figures" },
+                    { value: "H", text: "Range" }
+                ],
+                correctAnswer: "E",
+                explanationEn: "The mode represents the statistic of central tendency denoting the value that appears with the highest frequency.",
+                explanationAm: "ሞድ ማለት በአንድ የቁጥር ስብስብ ውስጥ በብዛት ተደጋግሞ የሚገኝ ቁጥር ነው።"
+            },
+            {
+                id: 8,
+                part: "Part I: Matching Items",
+                text: "The difference between the highest and lowest values in a data set.",
+                type: "matching",
+                choices: [
+                    { value: "A", text: "Isosceles Trapezium" },
+                    { value: "B", text: "$P=2(b+h)$" },
+                    { value: "C", text: "Triangle" },
+                    { value: "D", text: "Rhombus" },
+                    { value: "E", text: "Mode" },
+                    { value: "F", text: "Trapezium" },
+                    { value: "G", text: "Congruent Figures" },
+                    { value: "H", text: "Range" }
+                ],
+                correctAnswer: "H",
+                explanationEn: "The range of a dataset measures dispersion by subtracting the smallest value from the largest value: Range = Maximum - Minimum.",
+                explanationAm: "ሬንጅ በከፍተኛው እና በዝቅተኛው የውሂብ እሴቶች መካከል ያለውን ልዩነት የሚለካ መለኪያ ነው: Range = Maximum - Minimum."
+            },
+
+            // --- PART II: TRUE OR FALSE ITEMS (9 - 16) ---
+            {
+                id: 9,
+                part: "Part II: True or False",
+                text: "The sum of all interior angles of any triangle is always exactly $180^{\circ}$.",
+                type: "true_false",
+                choices: [
+                    { value: "TRUE", text: "TRUE" },
+                    { value: "FALSE", text: "FALSE" }
+                ],
+                correctAnswer: "TRUE",
+                explanationEn: "The triangle angle sum theorem mathematically dictates that the sum of the measures of the interior angles of any triangle is always $180^{\circ}$.",
+                explanationAm: "የማንኛውም ትሪያንግል የውስጥ ማዕዘኖች ድምር ሁልጊዜ በትክክል $180^{\circ}$ ነው የሚለው ሐሳብ ትክክለኛ የጂኦሜትሪ ሕግ ነው።"
+            },
+            {
+                id: 10,
+                part: "Part II: True or False",
+                text: "Every rectangle is a parallelogram, but not every parallelogram is a rectangle.",
+                type: "true_false",
+                choices: [
+                    { value: "TRUE", text: "TRUE" },
+                    { value: "FALSE", text: "FALSE" }
+                ],
+                correctAnswer: "TRUE",
+                explanationEn: "A rectangle fulfills all requirements of a parallelogram (opposite sides parallel and equal). However, a parallelogram does not necessarily have right angles ($90^{\circ}$), meaning not all parallelograms are rectangles.",
+                explanationAm: "ማንኛውም ሬክታንግል የፓራሌሎግራምን መስፈርት ያሟላል፤ ነገር ግን ሁሉም ፓራሌሎግራሞች አራት ቀጥ ያሉ ማዕዘናት ($90^{\circ}$) ስለሌሏቸው ሬክታንግል መሆን አይችሉም።"
+            },
+            {
+                id: 11,
+                part: "Part II: True or False",
+                text: "If a quadrilateral has congruent diagonals, it must always be a rectangle.",
+                type: "true_false",
+                choices: [
+                    { value: "TRUE", text: "TRUE" },
+                    { value: "FALSE", text: "FALSE" }
+                ],
+                correctAnswer: "FALSE",
+                explanationEn: "An isosceles trapezium also has equal (congruent) diagonals but is not a rectangle. Thus, congruent diagonals do not automatically make a quadrilateral a rectangle.",
+                explanationAm: "አይሶሴሌስ ትራፔዚየምም እኩል ዲያጎናሎች አሉት ነገር ግን ሬክታንግል አይደለም። ስለዚህ ዲያጎናሎች እኩል ስለሆኑ ብቻ ምስሉ የግድ ሬክታንግል ነው ማለት አይቻልም።"
+            },
+            {
+                id: 12,
+                part: "Part II: True or False",
+                text: "The area of a square with a side length of S is calculated using the formula $A=4S$.",
+                type: "true_false",
+                choices: [
+                    { value: "TRUE", text: "TRUE" },
+                    { value: "FALSE", text: "FALSE" }
+                ],
+                correctAnswer: "FALSE",
+                explanationEn: "The formula for the area of a square is $A = S^2$ (side squared). $4S$ is the formula for the perimeter of a square.",
+                explanationAm: "የካሬ ስፋት (Area) ቀመር $A = S^2$ (ጎን በጎን) ነው። $4S$ የካሬ ዙሪያ (Perimeter) ቀመር ነው።"
+            },
+            {
+                id: 13,
+                part: "Part II: True or False",
+                text: "Two triangles are congruent if all three corresponding pairs of sides are equal in length (SSS condition).",
+                type: "true_false",
+                choices: [
+                    { value: "TRUE", text: "TRUE" },
+                    { value: "FALSE", text: "FALSE" }
+                ],
+                correctAnswer: "TRUE",
+                explanationEn: "The SSS (Side-Side-Side) rule is a fundamental congruence criterion stating that if three sides of one triangle equal three sides of another, the triangles are congruent.",
+                explanationAm: "የ SSS (ጎን-ጎን-ጎን) መስፈርት አንዱ የትሪያንግሎች ተስማሚነት ማረጋገጫ ሲሆን የሁለቱ ትሪያንግሎች ሦስቱም ጎኖች እኩል ከሆኑ ትሪያንግሎቹ ፍጹም ተመሳሳይ (ተስማሚ) ናቸው።"
+            },
+            {
+                id: 14,
+                part: "Part II: True or False",
+                text: "If $\\Delta ABC \\cong \\Delta PQR$, then vertex A corresponds to vertex R.",
+                type: "true_false",
+                choices: [
+                    { value: "TRUE", text: "TRUE" },
+                    { value: "FALSE", text: "FALSE" }
+                ],
+                correctAnswer: "FALSE",
+                explanationEn: "In the congruence statement $\\Delta ABC \\cong \\Delta PQR$, the order of vertices specifies mapping: A corresponds to P, B corresponds to Q, and C corresponds to R.",
+                explanationAm: "በተኳሃኝነት መግለጫ $\\Delta ABC \\cong \\Delta PQR$ ውስጥ የፊደላት ቅደም ተከተል ተዛማጅነትን ያሳያል፤ ስለዚህ ቨርቴክስ (ማዕዘን) A የሚዛመደው ከ P ጋር እንጂ ከ R ጋር አይደለም።"
+            },
+            {
+                id: 15,
+                part: "Part II: True or False",
+                text: "A given set of data can have more than one mode, or it may have no mode at all if all values occur equally.",
+                type: "true_false",
+                choices: [
+                    { value: "TRUE", text: "TRUE" },
+                    { value: "FALSE", text: "FALSE" }
+                ],
+                correctAnswer: "TRUE",
+                explanationEn: "A dataset can be bimodal/multimodal if there are multiple values tied for highest frequency, or have no mode if all values appear once.",
+                explanationAm: "አንድ የቁጥር ስብስብ ከአንድ በላይ ሞድ ሊኖረው ይችላል (ባይሞዳል/መልቲሞዳል)፤ ወይም ሁሉም ቁጥሮች እኩል ከተደጋገሙ ምንም ሞድ ላይኖረው ይችላል።"
+            },
+            {
+                id: 16,
+                part: "Part II: True or False",
+                text: "The median of an unsorted data list is always the exact middle value of the data set.",
+                type: "true_false",
+                choices: [
+                    { value: "TRUE", text: "TRUE" },
+                    { value: "FALSE", text: "FALSE" }
+                ],
+                correctAnswer: "FALSE",
+                explanationEn: "To calculate the median, the data must first be sorted in ascending or descending order. Taking the middle of an unsorted list yields an incorrect value.",
+                explanationAm: "ሚዲያንን (መካከለኛ እሴት) ለማግኘት በመጀመሪያ ውሂቦቹ በቅደም ተከተል (ከትንሽ ወደ ትልቅ ወይም በተቃራኒው) መደርደር አለባቸው። ያልተደረደረ ዝርዝር መካከለኛ ቁጥር ሚዲያን አይሆንም።"
+            },
+
+            // --- PART III: MULTIPLE CHOICE ITEMS (17 - 60) ---
+            {
+                id: 17,
+                part: "Part III: Multiple Choice",
+                text: "A triangle has sides of length 4 cm, 4 cm, and 7 cm. What type of triangle is it classified as based on its side lengths?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Equilateral triangle" },
+                    { value: "B", text: "Isosceles triangle" },
+                    { value: "C", text: "Scalene triangle" },
+                    { value: "D", text: "Right-angled triangle" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "An isosceles triangle is defined as a triangle with at least two sides of equal length. Here, two sides are 4 cm.",
+                explanationAm: "ቢያንስ ሁለት እኩል ጎኖች ያሉት ትሪያንግል አይሶሴሌስ ትሪያንግል (ባለ ሁለት እኩል ጎን ትሪያንግል) ይባላል። እዚህ ጋር ሁለቱ ጎኖች 4 ሴ.ሜ ናቸው።"
+            },
+            {
+                id: 18,
+                part: "Part III: Multiple Choice",
+                text: "If a triangle has interior angle measures of $30^{\\circ}$, $60^{\\circ}$, and $90^{\\circ}$, what is the best classification for this triangle according to its interior angles?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Acute-angled triangle" },
+                    { value: "B", text: "Obtuse-angled triangle" },
+                    { value: "C", text: "Right-angled triangle" },
+                    { value: "D", text: "Equilateral triangle" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "If a triangle possesses exactly one interior angle measuring $90^{\\circ}$, it is classified as a right-angled triangle.",
+                explanationAm: "አንድ ትሪያንግል የውስጥ ማዕዘኑ $90^{\circ}$ ከሆነ፣ ቀኝ ማዕዘን ትሪያንግል (Right-angled triangle) ተብሎ ይመደባል።"
+            },
+            {
+                id: 19,
+                part: "Part III: Multiple Choice",
+                text: "In a right-angled triangle, what is the name of the largest side that is opposite to the $90^{\\circ}$ angle?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Base" },
+                    { value: "B", text: "Altitude" },
+                    { value: "C", text: "Leg" },
+                    { value: "D", text: "Hypotenuse" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "The hypotenuse is the longest side of a right-angled triangle and lies directly opposite the right angle ($90^{\\circ}$).",
+                explanationAm: "በቀኝ ማዕዘን ትሪያንግል ውስጥ ከቀኝ ማዕዘኑ ($90^{\circ}$) ፊት ለፊት የሚገኘው ረጅሙ ጎን ሃይፖቴነስ (Hypotenuse) ይባላል።"
+            },
+            {
+                id: 20,
+                part: "Part III: Multiple Choice",
+                text: "What is the sum of the interior angles of any convex quadrilateral?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "$180^{\\circ}$" },
+                    { value: "B", text: "$270^{\\circ}$" },
+                    { value: "C", text: "$360^{\\circ}$" },
+                    { value: "D", text: "$540^{\\circ}$" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Using the formula $(n-2) \\times 180^{\\circ}$ where $n=4$: $(4-2) \\times 180^{\\circ} = 2 \\times 180^{\\circ} = 360^{\\circ}$.",
+                explanationAm: "ፎርሙላውን $(n-2) \\times 180^{\\circ}$ በመጠቀም (ባለአራት ጎን ሲሆን $n=4$) የውስጥ ማዕዘኖች ድምር ሁልጊዜ $360^{\\circ}$ ነው።"
+            },
+            {
+                id: 21,
+                part: "Part III: Multiple Choice",
+                text: "In quadrilateral ABCD, what is the correct term for the line segment that connects the opposite vertices A and C?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Leg" },
+                    { value: "B", text: "Diagonal" },
+                    { value: "C", text: "Base" },
+                    { value: "D", text: "Axis" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "A diagonal is a straight line segment joining two non-adjacent (opposite) vertices of a polygon, such as A and C in quadrilateral ABCD.",
+                explanationAm: "ዲያጎናል (Diagonal) ማለት ተከታታይ ያልሆኑ (ተቃራኒ) ማዕዘናትን የሚያገናኝ ቀጥተኛ መስመር ነው።"
+            },
+            {
+                id: 22,
+                part: "Part III: Multiple Choice",
+                text: "A rectangle has a base length of 8 cm and a height of 5 cm. Calculate its perimeter.",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "13 cm" },
+                    { value: "B", text: "26 cm" },
+                    { value: "C", text: "40 cm" },
+                    { value: "D", text: "21 cm" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Perimeter $P = 2(base + height) = 2(8 + 5) = 2(13) = 26$ cm.",
+                explanationAm: "ዙሪያ $P = 2(base + height) = 2(8 + 5) = 2(13) = 26$ ሴ.ሜ ነው።"
+            },
+            {
+                id: 23,
+                part: "Part III: Multiple Choice",
+                text: "Find the area of a rectangle that has a base of 12 cm and a height of 7 cm.",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "38 $cm^2$" },
+                    { value: "B", text: "84 $cm^2$" },
+                    { value: "C", text: "44 $cm^2$" },
+                    { value: "D", text: "19 $cm^2$" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Area of a rectangle $A = base \\times height = 12 \\times 7 = 84$ $cm^2$.",
+                explanationAm: "የሬክታንግል ስፋት ቀመር $A = base \\times height$ ሲሆን፡ $12 \\times 7 = 84$ ሳ.ሜ ኮሬድ ($cm^2$) ይሆናል።"
+            },
+            {
+                id: 24,
+                part: "Part III: Multiple Choice",
+                text: "A square has a perimeter of 36 cm. What is the length of each side of the square?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "6 cm" },
+                    { value: "B", text: "9 cm" },
+                    { value: "C", text: "12 cm" },
+                    { value: "D", text: "18 cm" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Since a square has four equal sides, perimeter $P = 4S \\implies 36 = 4S \\implies S = 9$ cm.",
+                explanationAm: "ካሬ አራት እኩል ጎኖች ስሉት ዙሪያው $P = 4S$ ነው። ስለዚህ፡ $36 = 4S \\implies S = 9$ ሴ.ሜ።"
+            },
+            {
+                id: 25,
+                part: "Part III: Multiple Choice",
+                text: "Calculate the area of a square whose side length is 15 meters.",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "60 $m^2$" },
+                    { value: "B", text: "150 $m^2$" },
+                    { value: "C", text: "225 $m^2$" },
+                    { value: "D", text: "30 $m^2$" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Area of a square $A = S^2 = 15 \\times 15 = 225$ $m^2$.",
+                explanationAm: "የካሬ ስፋት $A = S^2 = 15 \\times 15 = 225$ ሜትር ስኩዌር ($m^2$)።"
+            },
+            {
+                id: 26,
+                part: "Part III: Multiple Choice",
+                text: "Which of the following formulas correctly represents the area (A) of a parallelogram with base b and height h?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "$A = b \\times h$" },
+                    { value: "B", text: "$A = \\frac{1}{2} \\times b \\times h$" },
+                    { value: "C", text: "$A = 2(b+h)$" },
+                    { value: "D", text: "$A = b^2 h$" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "The formula for the area of a parallelogram is the base ($b$) multiplied by its vertical height ($h$): $A = b \\times h$.",
+                explanationAm: "የፓራሌሎግራም ስፋት ፎርሙላ የመሠረት መስመር ርዝመት (base) በቁም ከፍታው (height) ተባዝቶ የሚገኝ ነው: $A = b \\times h$።"
+            },
+            {
+                id: 27,
+                part: "Part III: Multiple Choice",
+                text: "A parallelogram has a base of 10 cm and an area of $60~cm^{2}.$ What is its corresponding height?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "5 cm" },
+                    { value: "B", text: "6 cm" },
+                    { value: "C", text: "12 cm" },
+                    { value: "D", text: "30 cm" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Using $A = b \\times h \\implies 60 = 10 \\times h \\implies h = 6$ cm.",
+                explanationAm: "ስፋት $A = b \\times h$ በመሆኑ፣ $60 = 10 \\times h \\implies h = 6$ ሴ.ሜ።"
+            },
+            {
+                id: 28,
+                part: "Part III: Multiple Choice",
+                text: "The parallel sides of a trapezium are 6 cm and 10 cm, and the distance between them is 5 cm. Find its area.",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "$80~cm^{2}$" },
+                    { value: "B", text: "$40~cm^{2}$" },
+                    { value: "C", text: "$32~cm^{2}$" },
+                    { value: "D", text: "$50~cm^{2}$" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Area of a trapezium $A = \\frac{1}{2}(a + b)h = \\frac{1}{2}(6 + 10) \\times 5 = \\frac{1}{2}(16) \\times 5 = 8 \\times 5 = 40$ $cm^2$.",
+                explanationAm: "የትራፔዚየም ስፋት ቀመር $A = \\frac{1}{2}(a + b)h$ ሲሆን፡ $A = \\frac{1}{2}(6 + 10) \\times 5 = 40$ ሳ.ሜ ኮሬድ ($cm^2$)።"
+            },
+            {
+                id: 29,
+                part: "Part III: Multiple Choice",
+                text: "A rhombus has diagonals of lengths 8 cm and 6 cm. Find the area of the rhombus.",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "$48~cm^{2}$" },
+                    { value: "B", text: "$24~cm^{2}$" },
+                    { value: "C", text: "$14~cm^{2}$" },
+                    { value: "D", text: "$28~cm^{2}$" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Area of a rhombus $A = \\frac{1}{2} \\times d_1 \\times d_2 = \\frac{1}{2} \\times 8 \\times 6 = 24$ $cm^2$.",
+                explanationAm: "የሮምበስ ስፋት በዲያጎናሎቹ ሲሰላ $A = \\frac{1}{2} \\times d_1 \\times d_2$ ነው፡ $\\frac{1}{2} \\times 8 \\times 6 = 24$ ሳ.ሜ ኮሬድ።"
+            },
+            {
+                id: 30,
+                part: "Part III: Multiple Choice",
+                text: "What is the area of a triangle with a base of 9 cm and a height of 4 cm?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "$36~cm^{2}$" },
+                    { value: "B", text: "$18~cm^{2}$" },
+                    { value: "C", text: "$13~cm^{2}$" },
+                    { value: "D", text: "$26~cm^{2}$" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Area of a triangle $A = \\frac{1}{2} \\times base \\times height = \\frac{1}{2} \\times 9 \\times 4 = 18$ $cm^2$.",
+                explanationAm: "የትሪያንግል ስፋት $A = \\frac{1}{2} \\times base \\times height$ ሲሆን፡ $\\frac{1}{2} \\times 9 \\times 4 = 18$ $cm^2$።"
+            },
+            {
+                id: 31,
+                part: "Part III: Multiple Choice",
+                text: "Find the circumference of a circle whose radius is 7 cm. (Use $\\pi = \\frac{22}{7}$)",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "22 cm" },
+                    { value: "B", text: "44 cm" },
+                    { value: "C", text: "154 cm" },
+                    { value: "D", text: "88 cm" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Circumference $C = 2\\pi r = 2 \\times \\frac{22}{7} \\times 7 = 44$ cm.",
+                explanationAm: "የክብ ዙሪያ ቀመር $C = 2\\pi r$ ነው፡ $2 \\times \\frac{22}{7} \\times 7 = 44$ ሴ.ሜ።"
+            },
+            {
+                id: 32,
+                part: "Part III: Multiple Choice",
+                text: "Calculate the area of a circle with a radius of 14 cm. (Use $\\pi = \\frac{22}{7}$)",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "88 $cm^2$" },
+                    { value: "B", text: "308 $cm^2$" },
+                    { value: "C", text: "616 $cm^2$" },
+                    { value: "D", text: "154 $cm^2$" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Area $A = \\pi r^2 = \\frac{22}{7} \\times 14 \\times 14 = 22 \\times 2 \\times 14 = 616$ $cm^2$.",
+                explanationAm: "የክብ ስፋት $A = \\pi r^2$ ነው፡ $\\frac{22}{7} \\times 14 \\times 14 = 616$ ሳ.ሜ ኮሬድ።"
+            },
+            {
+                id: 33,
+                part: "Part III: Multiple Choice",
+                text: "If two line segments are congruent, what must be true about them?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "They intersect at right angles." },
+                    { value: "B", text: "They are parallel to each other." },
+                    { value: "C", text: "They have exactly equal lengths." },
+                    { value: "D", text: "They share the same midpoint." }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Congruence of line segments directly means that they are identical in length.",
+                explanationAm: "ሁለት የመስመር ቁርጥራጮች ተስማሚ (Congruent) ናቸው ማለት ርዝመታቸው ፍጹም እኩል ነው ማለት ነው።"
+            },
+            {
+                id: 34,
+                part: "Part III: Multiple Choice",
+                text: "If $\\Delta ABC \\cong \\Delta DEF$, which side of $\\Delta DEF$ corresponds and is equal to side BC?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "DE" },
+                    { value: "B", text: "EF" },
+                    { value: "C", text: "DF" },
+                    { value: "D", text: "FE" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Under the congruence correspondence $\\Delta ABC \\cong \\Delta DEF$, vertex B corresponds to E and C corresponds to F. Therefore, side BC corresponds to EF.",
+                explanationAm: "በተስማሚነት መግለጫ $\\Delta ABC \\cong \\Delta DEF$ መሠረት ጎን BC የሚዛመደው እና እኩል የሚሆነው ከጎን EF ጋር ነው።"
+            },
+            {
+                id: 35,
+                part: "Part III: Multiple Choice",
+                text: "Which of the following is NOT a valid congruence criterion for two triangles?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Side-Side-Side (SSS)" },
+                    { value: "B", text: "Side-Angle-Side (SAS)" },
+                    { value: "C", text: "Angle-Side-Angle (ASA)" },
+                    { value: "D", text: "Angle-Angle-Angle (AAA)" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "AAA establishes similarity (same shape, different size) but does not guarantee congruence.",
+                explanationAm: "AAA (ማዕዘን-ማዕዘን-ማዕዘን) የትሪያንግሎችን ተመሳሳይነት (similarity) እንጂ ተኳሃኝነትን/ተስማሚነትን (congruence) አያረጋግጥም።"
+            },
+            {
+                id: 36,
+                part: "Part III: Multiple Choice",
+                text: "The SAS congruence criterion requires that the equal angle must be located where?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Opposite to the longest side" },
+                    { value: "B", text: "Included between the two equal sides" },
+                    { value: "C", text: "The smallest angle of the triangle" },
+                    { value: "D", text: "Any acute angle of the triangle" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "SAS stands for Side-Angle-Side, where the angle MUST be the included angle located strictly between the two congruent sides.",
+                explanationAm: "SAS (ጎን-ማዕዘን-ጎን) መስፈርት ማዕዘኑ በሁለቱ እኩል በሆኑት ጎኖች መሃል (Included Angle) መገኘት እንዳለበት ይደነግጋል።"
+            },
+            {
+                id: 37,
+                part: "Part III: Multiple Choice",
+                text: "If two angles and the included side of one triangle are equal to two angles and the included side of another triangle, the triangles are congruent by which criterion?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "SSS" },
+                    { value: "B", text: "SAS" },
+                    { value: "C", text: "ASA" },
+                    { value: "D", text: "RHS" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "This is the Angle-Side-Angle (ASA) congruence criterion, where the side is positioned between the two angles.",
+                explanationAm: "ይህ በሁለት ማዕዘናት መሀል የሚገኝ ጎን እኩል መሆንን የሚገልጽ የ ASA (ማዕዘን-ጎን-ማዕዘን) መስፈርት ነው።"
+            },
+            {
+                id: 38,
+                part: "Part III: Multiple Choice",
+                text: "What does the \"RHS\" congruence criterion specifically stand for?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Radius-Height-Side" },
+                    { value: "B", text: "Right angle-Hypotenuse-Side" },
+                    { value: "C", text: "Ratio-Hypotenuse-Segment" },
+                    { value: "D", text: "Right-Horizontal-Side" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "RHS stands for Right angle-Hypotenuse-Side, applicable specifically to right-angled triangles.",
+                explanationAm: "RHS ማለት ለቀኝ ማዕዘን ትሪያንግሎች የሚያገለግል የ Right angle-Hypotenuse-Side (ቀኝ ማዕዘን-ሃይፖቴነስ-ጎን) አህጽሮተ ቃል ነው።"
+            },
+            {
+                id: 39,
+                part: "Part III: Multiple Choice",
+                text: "If $\\Delta XYZ \\cong \\Delta PQR$ and $m(\\angle X) = 50^{\\circ}$, $m(\\angle Y) = 70^{\\circ}$, what is the measure of $\\angle R$?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "$50^{\\circ}$" },
+                    { value: "B", text: "$70^{\\circ}$" },
+                    { value: "C", text: "$60^{\\circ}$" },
+                    { value: "D", text: "$120^{\\circ}$" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Since $\\Delta XYZ \\cong \\Delta PQR$, $m(\\angle Z) = m(\\angle R)$. The sum of angles is $180^{\\circ}$, so $m(\\angle Z) = 180^{\\circ} - (50^{\\circ} + 70^{\\circ}) = 60^{\\circ}$. Thus, $m(\\angle R) = 60^{\\circ}$.",
+                explanationAm: "ትሪያንግሎቹ ተስማሚ ስለሆኑ $m(\\angle Z) = m(\\angle R)$ ነው። የውስጥ ማዕዘናት ድምር $180^{\\circ}$ ስለሆነ $m(\\angle Z) = 180^{\\circ} - (50^{\\circ} + 70^{\\circ}) = 60^{\\circ}$፤ ስለዚህ $m(\\angle R) = 60^{\\circ}$።"
+            },
+            {
+                id: 40,
+                part: "Part III: Multiple Choice",
+                text: "Two circles are guaranteed to be congruent to each other if they have equal what?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Centers" },
+                    { value: "B", text: "Radii (or diameters)" },
+                    { value: "C", text: "Arcs" },
+                    { value: "D", text: "Sectors" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Circles are completely defined by their size, which is determined solely by their radius (or diameter).",
+                explanationAm: "ሁለት ክቦች ተስማሚ (እኩል) የሚሆኑት እኩል ራዲየስ (ወይም ዲያሜትር) ካላቸው ብቻ ነው።"
+            },
+            {
+                id: 41,
+                part: "Part III: Multiple Choice",
+                text: "Two squares are always congruent if they have equal:",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Interior angles" },
+                    { value: "B", text: "Side lengths" },
+                    { value: "C", text: "Vertices" },
+                    { value: "D", text: "Orientations" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Since all squares have internal angles of $90^{\\circ}$, they are only guaranteed to be congruent if their side lengths are equal.",
+                explanationAm: "ሁሉም ካሬዎች የውስጥ ማዕዘናቸው $90^{\circ}$ ስለሆነ፣ ፍጹም ተስማሚ ለመሆን የጎን ርዝመታቸው እኩል መሆን አለበት።"
+            },
+            {
+                id: 42,
+                part: "Part III: Multiple Choice",
+                text: "If $\\Delta ABC \\cong \\Delta LMN$, which angle corresponds and is equal to $\\angle BCA$?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "LMN" },
+                    { value: "B", text: "MNL" },
+                    { value: "C", text: "NLM" },
+                    { value: "D", text: "MLN" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "In the congruence matching $\\Delta ABC \\cong \\Delta LMN$, vertex B matches M, C matches N, and A matches L. Therefore, $\\angle BCA$ corresponds to $\\angle MNL$.",
+                explanationAm: "በ $\\Delta ABC \\cong \\Delta LMN$ ተዛማጅነት መሠረት፡ B ከ M ጋር፣ C ከ N ጋር፣ A ከ L ጋር ስለሚዛመዱ $\\angle BCA$ ከ $\\angle MNL$ ጋር እኩል ይሆናል።"
+            },
+            {
+                id: 43,
+                part: "Part III: Multiple Choice",
+                text: "If two triangles are congruent, their corresponding perimeters are:",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Always different" },
+                    { value: "B", text: "Always equal" },
+                    { value: "C", text: "Double each other" },
+                    { value: "D", text: "Inversely proportional" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Because congruent triangles have exactly the same side lengths, the sum of their sides (perimeters) must always be equal.",
+                explanationAm: "ተስማሚ ትሪያንግሎች እኩል የጎን ርዝመት ስላሏቸው፣ የጎኖቻቸው ድምር (ዙሪያ) ሁልጊዜ እኩል ነው።"
+            },
+            {
+                id: 44,
+                part: "Part III: Multiple Choice",
+                text: "In $\\Delta ABC$ and $\\Delta PQR$, $AB = PQ$, $AC = PR$, and $\\angle A = \\angle P$. The two triangles are congruent by:",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "SSS criterion" },
+                    { value: "B", text: "SAS criterion" },
+                    { value: "C", text: "ASA criterion" },
+                    { value: "D", text: "RHS criterion" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "With two corresponding sides and their included angle equal, the triangles are congruent by the Side-Angle-Side (SAS) criterion.",
+                explanationAm: "ሁለት ጎኖች እና በመካከላቸው ያለው ማዕዘን እኩል ስለሆኑ ትሪያንግሎቹ በ SAS (ጎን-ማዕዘን-ጎን) መስፈርት ተስማሚ ናቸው።"
+            },
+            {
+                id: 45,
+                part: "Part III: Multiple Choice",
+                text: "Congruent figures have:",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Same shape but different size" },
+                    { value: "B", text: "Same size but different shape" },
+                    { value: "C", text: "Same shape and same size" },
+                    { value: "D", text: "Different shape and different size" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Congruency implies mathematical identity in both geometry and scale; thus congruent figures have both the same shape and same size.",
+                explanationAm: "ተስማሚ ምስሎች (Congruent figures) ፍጹም ተመሳሳይ ቅርፅ እና ተመሳሳይ መጠን አላቸው።"
+            },
+            {
+                id: 46,
+                part: "Part III: Multiple Choice",
+                text: "If a rectangle ABCD is congruent to rectangle PQRS, and $AB = 6$ cm, $BC = 4$ cm, what is the length of side QR?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "6 cm" },
+                    { value: "B", text: "4 cm" },
+                    { value: "C", text: "10 cm" },
+                    { value: "D", text: "2 cm" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "In congruent rectangles $ABCD \\cong PQRS$, side BC corresponds to side QR. Since $BC = 4$ cm, $QR = 4$ cm.",
+                explanationAm: "ሬክታንግል $ABCD \\cong PQRS$ ተስማሚ በመሆናቸው፡ ጎን BC ከ QR ጋር ይዛመዳል። $BC = 4$ ሴ.ሜ በመሆኑ $QR = 4$ ሴ.ሜ ይሆናል።"
+            },
+            {
+                id: 47,
+                part: "Part III: Multiple Choice",
+                text: "Find the arithmetic mean of the following numbers: 6, 12, 10, 6, 23, 12, 6, and 25.",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "6" },
+                    { value: "B", text: "12" },
+                    { value: "C", text: "12.5" },
+                    { value: "D", text: "15" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Mean = $\\frac{\\sum x}{n} = \\frac{6+12+10+6+23+12+6+25}{8} = \\frac{100}{8} = 12.5$.",
+                explanationAm: "አማካኝ (Mean) = $\\frac{\\text{የቁጥሮቹ ድምር}}{\\text{የቁጥሮቹ ብዛት}} = \\frac{100}{8} = 12.5$።"
+            },
+            {
+                id: 48,
+                part: "Part III: Multiple Choice",
+                text: "Find the value of x, so that the mean of the data values: 16, 2x, 6, 10, and 4 is exactly 8.",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "1" },
+                    { value: "B", text: "2" },
+                    { value: "C", text: "4" },
+                    { value: "D", text: "8" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Sum of values = $16 + 2x + 6 + 10 + 4 = 36 + 2x$. Mean = $\\frac{36+2x}{5} = 8 \\implies 36 + 2x = 40 \\implies 2x = 4 \\implies x = 2$.",
+                explanationAm: "የውሂብ ድምር = $36 + 2x$። አማካኝ = $\\frac{36+2x}{5} = 8 \\implies 36 + 2x = 40 \\implies 2x = 4 \\implies x = 2$።"
+            },
+            {
+                id: 49,
+                part: "Part III: Multiple Choice",
+                text: "What is the mode of the following dataset: 23, 22, 21, 24, 23, 0, 23, 24, 25, and 24?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "23 only" },
+                    { value: "B", text: "24 only" },
+                    { value: "C", text: "Both 23 and 24" },
+                    { value: "D", text: "No mode" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "The value 23 occurs 3 times, and the value 24 also occurs 3 times. Since both share the highest frequency, the dataset is bimodal with modes 23 and 24.",
+                explanationAm: "ቁጥር 23 ሦስት ጊዜ፣ ቁጥር 24 ደግሞ ሦስት ጊዜ ተደግመዋል። ሁለቱም እኩል ከፍተኛ ድግግሞሽ ስላላቸው ሁለቱም ሞድ (bimodal) ይሆናሉ።"
+            },
+            {
+                id: 50,
+                part: "Part III: Multiple Choice",
+                text: "A data set consists of the numbers: 12, 14, 13, 15, 17, 21, 14. What is the median of this data?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "13" },
+                    { value: "B", text: "14" },
+                    { value: "C", text: "15" },
+                    { value: "D", text: "14.5" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "First, sort the data: 12, 13, 14, 14, 15, 17, 21. The middle value (4th value in a set of 7) is 14.",
+                explanationAm: "መጀመሪያ ቁጥሮቹን በቅደም ተከተል እንደረድር፡ 12፣ 13፣ 14፣ 14፣ 15፣ 17፣ 21። መካከለኛው እሴት 14 ነው።"
+            },
+            {
+                id: 51,
+                part: "Part III: Multiple Choice",
+                text: "The mean of three numbers is 18 and the mean of five other numbers is 24. Find the combined mean of all 8 numbers.",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "21" },
+                    { value: "B", text: "21.75" },
+                    { value: "C", text: "22" },
+                    { value: "D", text: "20.5" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Sum of first 3 numbers = $3 \\times 18 = 54$. Sum of next 5 numbers = $5 \\times 24 = 120$. Combined sum = $174$. Combined mean = $\\frac{174}{8} = 21.75$.",
+                explanationAm: "የመጀመሪያዎቹ 3 ቁጥሮች ድምር = $3 \\times 18 = 54$። የሌሎቹ 5 ቁጥሮች ድምር = $5 \\times 24 = 120$። ጠቅላላ ድምር = $174$። አጠቃላይ አማካኝ = $\\frac{174}{8} = 21.75$።"
+            },
+            {
+                id: 52,
+                part: "Part III: Multiple Choice",
+                text: "What is the range of the following list of temperatures (°C): 15, 28, 35, 12, 40, 22, 19?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "28" },
+                    { value: "B", text: "25" },
+                    { value: "C", text: "40" },
+                    { value: "D", text: "12" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Range = Maximum - Minimum = $40 - 12 = 28^{\\circ}$C.",
+                explanationAm: "ሬንጅ (የልዩነት ወሰን) = ከፍተኛ እሴት - ዝቅተኛ እሴት = $40 - 12 = 28$ ነው።"
+            },
+            {
+                id: 53,
+                part: "Part III: Multiple Choice",
+                text: "If a dataset has values 5, 5, 5, 5, 5, what is its range?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "5" },
+                    { value: "B", text: "0" },
+                    { value: "C", text: "1" },
+                    { value: "D", text: "25" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Range = Maximum - Minimum = $5 - 5 = 0$.",
+                explanationAm: "ሬንጅ = ከፍተኛ እሴት - ዝቅተኛ እሴት = $5 - 5 = 0$።"
+            },
+            {
+                id: 54,
+                part: "Part III: Multiple Choice",
+                text: "To construct a pie chart, what must the sum of all central angles equal?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "$180^{\\circ}$" },
+                    { value: "B", text: "$90^{\\circ}$" },
+                    { value: "C", text: "$360^{\\circ}$" },
+                    { value: "D", text: "$100^{\\circ}$" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "A pie chart represents data using sectors of a circle. The total angle of a circle at its center is always $360^{\\circ}$.",
+                explanationAm: "ፓይ ቻርት (ክብ ንድፍ) ለመሥራት በክቡ መሀል የሚገኙት ማዕዘናት ድምር ሁልጊዜ $360^{\\circ}$ መሆን አለበት።"
+            },
+            {
+                id: 55,
+                part: "Part III: Multiple Choice",
+                text: "Which graphical representation uses vertical or horizontal rectangular bars to display categorical or discrete numerical data?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Pie Chart" },
+                    { value: "B", text: "Line Graph" },
+                    { value: "C", text: "Bar Chart" },
+                    { value: "D", text: "Scatter plot" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "A bar chart represents categories using rectangular bars where the length of each bar is proportional to the value it represents.",
+                explanationAm: "አምደ-ንድፍ (Bar Chart) አግድም ወይም ቁም አራት ማዕዘን ቅርፅ ያላቸው አምዶችን በመጠቀም መረጃን የሚያሳይ ግራፍ ነው።"
+            },
+            {
+                id: 56,
+                part: "Part III: Multiple Choice",
+                text: "If a category represents 25% of the total data in a sample, what is the measure of its central angle in a pie chart?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "$25^{\\circ}$" },
+                    { value: "B", text: "$45^{\\circ}$" },
+                    { value: "C", text: "$90^{\\circ}$" },
+                    { value: "D", text: "$120^{\\circ}$" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Central angle = Percentage $\\times 360^{\\circ} = 0.25 \\times 360^{\\circ} = 90^{\\circ}$.",
+                explanationAm: "የመካከለኛው ማዕዘን ልኬት = 25% ከ $360^{\\circ}$ = $0.25 \\times 360^{\\circ} = 90^{\\circ}$።"
+            },
+            {
+                id: 57,
+                part: "Part III: Multiple Choice",
+                text: "The middle value of a dataset arranged in ascending order is called the:",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Mean" },
+                    { value: "B", text: "Median" },
+                    { value: "C", text: "Mode" },
+                    { value: "D", text: "Variance" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "The median is defined as the central value of a sorted dataset that divides it into two equal halves.",
+                explanationAm: "በቅደም ተከተል በተደረደሩ ቁጥሮች መሃል ላይ የሚገኘው ቁጥር ሚዲያን (መካከለኛ እሴት) ይባላል።"
+            },
+            {
+                id: 58,
+                part: "Part III: Multiple Choice",
+                text: "If a dataset has an even number of values, how is the median calculated?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "By taking the highest value minus the lowest value" },
+                    { value: "B", text: "By finding the average of the two middlemost values" },
+                    { value: "C", text: "By selecting the most frequent value" },
+                    { value: "D", text: "It cannot be calculated" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "For an even number of data points, the median is calculated as the arithmetic mean (average) of the two middlemost values.",
+                explanationAm: "የውሂቡ ብዛት እኩል (even) በሚሆንበት ጊዜ፣ ሚዲያኑ የሚሰላው የሁለቱን መካከለኛ ቁጥሮች አማካኝ በመውሰድ ነው።"
+            },
+            {
+                id: 59,
+                part: "Part III: Multiple Choice",
+                text: "What type of data is collected directly by the researcher from first-hand sources?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Primary Data" },
+                    { value: "B", text: "Secondary Data" },
+                    { value: "C", text: "Tertiary Data" },
+                    { value: "D", text: "False Data" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Primary data is original data compiled directly by the investigator first-hand for a specific research purpose.",
+                explanationAm: "አጥኚው ራሱ በቀጥታ ከመጀመሪያ ምንጭ የሰበሰበው መረጃ የመጀመሪያ ደረጃ መረጃ (Primary Data) ይባላል።"
+            },
+            {
+                id: 60,
+                part: "Part III: Multiple Choice",
+                text: "Which measure of central tendency is calculated by adding all the values and dividing by the total count of observations?",
+                type: "multiple_choice",
+                choices: [
+                    { value: "A", text: "Mode" },
+                    { value: "B", text: "Median" },
+                    { value: "C", text: "Mean" },
+                    { value: "D", text: "Range" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "The arithmetic mean (or average) is the sum of all elements in a set divided by the total count of elements.",
+                explanationAm: "ሁሉንም ቁጥሮች በመደመር እና ለቁጥሮቹ ጠቅላላ ብዛት በማካፈል የሚገኘው መለኪያ አማካኝ (Mean) ይባላል።"
+            }
+        ];
+
+        // START ASSESSMENT FUNCTION
+        function startAssessment() {
+            const nameInput = document.getElementById("student-name").value.trim();
+            const idInput = document.getElementById("student-id").value.trim();
+
+            if (!nameInput || !idInput) {
+                const errorAlert = document.getElementById("start-error-alert");
+                errorAlert.classList.remove("hidden");
+                return;
+            }
+
+            studentProfile.name = nameInput;
+            studentProfile.id = idInput;
+
+            // Hide start screen, reveal exam workspace
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("exam-screen").classList.remove("hidden");
+
+            // Initialize Exam features
+            buildJumpMap();
+            loadQuestion(0);
+            startTimer();
+        }
+
+        // TIMER IMPLEMENTATION (90 Minutes Countdown)
+        function startTimer() {
+            const timerContainer = document.getElementById("timer");
+            timerInterval = setInterval(() => {
+                if (examTimeRemainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time's up! Your exam is being automatically submitted.");
+                    finishAssessment();
+                    return;
+                }
+
+                examTimeRemainingSeconds--;
+                const mins = Math.floor(examTimeRemainingSeconds / 60);
+                const secs = examTimeRemainingSeconds % 60;
+                timerContainer.innerHTML = `Time: ${mins}m ${secs}s`;
+            }, 1000);
+        }
+
+        // JUMP NAVIGATION MAP GENERATOR
+        function buildJumpMap() {
+            const grid = document.getElementById("jump-map-grid");
+            grid.innerHTML = "";
+
+            for (let i = 0; i < ASSESSMENT_DATA.length; i++) {
+                const btn = document.createElement("button");
+                btn.id = `map-btn-${i}`;
+                btn.type = "button";
+                btn.className = "p-2.5 rounded-lg border text-xs font-bold text-center transition-all focus:outline-none focus:ring-2 focus:ring-blue-100";
+                btn.innerText = i + 1;
+                btn.onclick = () => loadQuestion(i);
+                grid.appendChild(btn);
+            }
+            updateMapStyles();
+        }
+
+        // UPDATE COLORS IN NAVIGATION MAP
+        function updateMapStyles() {
+            for (let i = 0; i < ASSESSMENT_DATA.length; i++) {
+                const btn = document.getElementById(`map-btn-${i}`);
+                if (!btn) continue;
+
+                // Clear current classes
+                btn.className = "p-2.5 rounded-lg border text-xs font-bold text-center transition-all focus:outline-none focus:ring-2 focus:ring-blue-100 ";
+
+                if (i === currentQuestionIndex) {
+                    // Current Active Question
+                    btn.classList.add("bg-blue-600", "text-white", "border-blue-600", "shadow-sm");
+                } else if (studentAnswers[i] !== null) {
+                    // Answered
+                    btn.classList.add("bg-emerald-500", "text-white", "border-emerald-500");
+                } else if (visitedStatus[i] === true) {
+                    // Visited but skipped
+                    btn.classList.add("bg-amber-500", "text-white", "border-amber-500");
+                } else {
+                    // Unvisited
+                    btn.classList.add("bg-slate-50", "text-slate-700", "border-slate-200", "hover:bg-slate-100");
+                }
+            }
+
+            // Update Answered Badge count
+            const answeredCount = studentAnswers.filter(ans => ans !== null).length;
+            document.getElementById("answered-badge").innerText = `${answeredCount} / 60 answered`;
+        }
+
+        // LOAD SELECTED QUESTION INTO WORKSPACE
+        function loadQuestion(index) {
+            // Cancel current SpeechSynthesis to avoid overlapping voices
+            window.speechSynthesis.cancel();
+
+            // Mark previous active question as visited
+            visitedStatus[currentQuestionIndex] = true;
+
+            currentQuestionIndex = index;
+            const item = ASSESSMENT_DATA[index];
+
+            // Render Section and Progress
+            document.getElementById("section-badge").innerText = item.part;
+            document.getElementById("progress-text").innerText = `Question ${index + 1} of 60`;
+            document.getElementById("question-meta").innerText = `${item.part} - Item ${item.id}`;
+
+            const percentProgress = ((index + 1) / 60) * 100;
+            document.getElementById("progress-bar").style.width = `${percentProgress}%`;
+
+            // Set question text
+            document.getElementById("question-text").innerText = item.text;
+
+            // Render Options
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            item.choices.forEach(choice => {
+                const isSelected = studentAnswers[index] === choice.value;
+                const button = document.createElement("button");
+                button.className = `w-full text-left p-4 rounded-xl border-2 transition-all duration-150 flex items-center justify-between outline-none focus:ring-2 focus:ring-blue-100 ${
+                    isSelected 
+                    ? "border-blue-600 bg-blue-50/50 text-slate-900 font-semibold" 
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                }`;
+                button.onclick = () => selectOption(choice.value);
+
+                // Setup internal content
+                button.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'} text-xs font-bold flex items-center justify-center border border-slate-200">
+                            ${choice.value}
+                        </span>
+                        <span class="text-sm sm:text-base tex2jax_process">${choice.text}</span>
+                    </div>
+                    <div class="option-check-icon">
+                        ${isSelected ? '<i class="fa-solid fa-circle-check text-blue-600 text-lg"></i>' : ''}
+                    </div>
+                `;
+                optionsContainer.appendChild(button);
+            });
+
+            // Handle Back Button Visibility
+            if (index === 0) {
+                document.getElementById("btn-back").disabled = true;
+                document.getElementById("btn-back").classList.add("opacity-50", "cursor-not-allowed");
+            } else {
+                document.getElementById("btn-back").disabled = false;
+                document.getElementById("btn-back").classList.remove("opacity-50", "cursor-not-allowed");
+            }
+
+            // INSTANT FEEDBACK EVALUATION (If student already selected an answer, show explanation immediately)
+            evaluateInstantFeedback();
+
+            // Render Math Formulas with MathJax
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+
+            // Sync navigation map styles
+            updateMapStyles();
+
+            // Automatically read question aloud if voice toggle is set to TRUE
+            if (voiceSynthesizerEnabled) {
+                setTimeout(() => {
+                    narrateCurrentItem();
+                }, 400);
+            }
+        }
+
+        // TRIGGER OPTION SELECTION
+        function selectOption(val) {
+            studentAnswers[currentQuestionIndex] = val;
+            
+            // Re-render question cards to reflect state changes
+            loadQuestion(currentQuestionIndex);
+        }
+
+        // INSTANT DETAILED BILINGUAL FEEDBACK DISCOVERY
+        function evaluateInstantFeedback() {
+            const item = ASSESSMENT_DATA[currentQuestionIndex];
+            const answer = studentAnswers[currentQuestionIndex];
+            const expBox = document.getElementById("explanation-box");
+            const statusBubble = document.getElementById("status-bubble");
+
+            if (answer !== null) {
+                expBox.classList.remove("hidden");
+                statusBubble.classList.remove("hidden");
+
+                // Populate English & Amharic detailed explanations
+                document.getElementById("explanation-en").innerHTML = item.explanationEn;
+                document.getElementById("explanation-am").innerHTML = item.explanationAm;
+
+                // Highlight correct/incorrect answers instantly
+                const optionsButtons = document.getElementById("options-container").children;
+                const isCorrect = answer === item.correctAnswer;
+
+                if (isCorrect) {
+                    statusBubble.className = "px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800";
+                    statusBubble.innerHTML = `<i class="fa-solid fa-circle-check"></i> Correct / ትክክል`;
+                } else {
+                    statusBubble.className = "px-3 py-1 text-xs font-bold rounded-full bg-rose-100 text-rose-800";
+                    statusBubble.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Incorrect / የተሳሳተ`;
+                }
+
+                // Add visual error/success border styling to selected options
+                Array.from(optionsButtons).forEach((btn, idx) => {
+                    const choiceVal = item.choices[idx].value;
+                    if (choiceVal === item.correctAnswer) {
+                        btn.classList.add("option-correct");
+                        btn.querySelector('.option-check-icon').innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg animate-bounce"></i>';
+                    } else if (choiceVal === answer && !isCorrect) {
+                        btn.classList.add("option-incorrect");
+                        btn.querySelector('.option-check-icon').innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>';
+                    }
+                });
+
+            } else {
+                expBox.classList.add("hidden");
+                statusBubble.classList.add("hidden");
+            }
+        }
+
+        // STEP-BY-STEP NAVIGATION CONTROL
+        function nextQuestion() {
+            if (currentQuestionIndex < ASSESSMENT_DATA.length - 1) {
+                loadQuestion(currentQuestionIndex + 1);
+            } else {
+                // Last question reached
+                triggerSubmitConfirmation();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        // VOICE SYNTHESIS CONTROL (British Voice Accent Integration)
+        function toggleVoiceSetting() {
+            voiceSynthesizerEnabled = !voiceSynthesizerEnabled;
+            const icon = document.getElementById("voice-icon");
+            const btn = document.getElementById("voice-toggle-btn");
+
+            if (voiceSynthesizerEnabled) {
+                icon.className = "fa-solid fa-volume-high text-emerald-500 animate-pulse";
+                btn.classList.add("border-emerald-200", "bg-emerald-50/50");
+                // Read current question right away
+                narrateCurrentItem();
+            } else {
+                icon.className = "fa-solid fa-volume-xmark text-rose-500";
+                btn.classList.remove("border-emerald-200", "bg-emerald-50/50");
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function narrateCurrentItem() {
+            if (!('speechSynthesis' in window)) {
+                console.warn("Speech synthesis is not supported on this browser.");
+                return;
+            }
+
+            // Cancel ongoing speaking
+            window.speechSynthesis.cancel();
+
+            const item = ASSESSMENT_DATA[currentQuestionIndex];
+            
+            // Clean Math expressions from string to optimize synthesized speech
+            let speakingText = `Question ${currentQuestionIndex + 1}. ${item.text}`;
+            speakingText = speakingText.replace(/\$/g, ""); // Strip out LaTeX dollar signs
+
+            const utterance = new SpeechSynthesisUtterance(speakingText);
+
+            // Configure UK English Voice
+            const voices = window.speechSynthesis.getVoices();
+            const ukVoice = voices.find(v => v.lang.includes("GB") || v.name.includes("United Kingdom") || v.name.includes("Hazel") || v.name.includes("Google UK"));
+            if (ukVoice) {
+                utterance.voice = ukVoice;
+            }
+            
+            utterance.rate = 0.95; // Golden clear pace
+            utterance.pitch = 1.05; // Friendly high fidelity pitch
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // CONFIRMATION POPUP MODAL CONTROL
+        function triggerSubmitConfirmation() {
+            const answeredCount = studentAnswers.filter(ans => ans !== null).length;
+            document.getElementById("confirm-modal-warning").innerText = `You are about to finish and submit your mathematics assessment. You have answered ${answeredCount} of 60 questions.`;
+            document.getElementById("confirm-student-name").innerText = studentProfile.name;
+            document.getElementById("confirm-student-id").innerText = studentProfile.id;
+
+            document.getElementById("confirm-modal").classList.remove("hidden");
+        }
+
+        function closeConfirmationModal() {
+            document.getElementById("confirm-modal").classList.add("hidden");
+        }
+
+        // PROCESS SCORING AND FINISH EXAM
+        function finishAssessment() {
+            clearInterval(timerInterval);
+            window.speechSynthesis.cancel();
+            closeConfirmationModal();
+
+            // Evaluate Final Score Metrics
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unattemptedCount = 0;
+
+            ASSESSMENT_DATA.forEach((item, idx) => {
+                const answer = studentAnswers[idx];
+                if (answer === null) {
+                    unattemptedCount++;
+                } else if (answer === item.correctAnswer) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const percentScore = Math.round((correctCount / 60) * 100);
+
+            // Hide Exam Workspace, show Grade Dashboard
+            document.getElementById("exam-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.remove("hidden");
+
+            // Populate Results Summary Info
+            document.getElementById("result-display-name").innerText = studentProfile.name;
+            document.getElementById("result-display-id").innerText = `ID Number: ${studentProfile.id}`;
+            document.getElementById("result-percent").innerText = `${percentScore}%`;
+            document.getElementById("result-raw").innerText = `${correctCount} / 60 Correct`;
+            
+            // Adjust circle loader dash offset (Radius 76 -> Circumference ~477.5)
+            const strokeDashoffset = 477.5 - (477.5 * percentScore) / 100;
+            document.getElementById("score-circle-progress").style.strokeDashoffset = strokeDashoffset;
+
+            // Timer remaining duration calculation
+            const timeUsedSeconds = (EXAM_DURATION_MINUTES * 60) - examTimeRemainingSeconds;
+            const useMins = Math.floor(timeUsedSeconds / 60);
+            const useSecs = timeUsedSeconds % 60;
+            document.getElementById("result-time-taken").innerText = `${useMins}m ${useSecs}s`;
+
+            document.getElementById("result-attempted").innerText = `${60 - unattemptedCount} / 60`;
+            document.getElementById("result-wrong-count").innerText = wrongCount;
+
+            const passBadge = document.getElementById("result-pass-status");
+            if (percentScore >= 50) {
+                passBadge.className = "text-sm font-bold mt-1 inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
+                passBadge.innerText = "PASS / አልፏል";
+            } else {
+                passBadge.className = "text-sm font-bold mt-1 inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800";
+                passBadge.innerText = "FAIL / አልተሳካም";
+            }
+
+            // Save result simulated grade log
+            appendSimulatedGradeLog(correctCount, percentScore, `${useMins}m ${useSecs}s`);
+
+            // Build Review Interface of all 60 items
+            buildReviewSection();
+        }
+
+        // COMPILE SYSTEM NOTIFICATION Grade Log
+        function appendSimulatedGradeLog(score, percent, timeStr) {
+            const tableBody = document.getElementById("teacher-grade-log-body");
+            const newRow = document.createElement("tr");
+            newRow.className = "hover:bg-slate-50 transition-colors";
+            newRow.innerHTML = `
+                <td class="px-6 py-4">
+                    <div class="font-bold text-slate-900">${studentProfile.name}</div>
+                    <div class="text-xs text-slate-500 font-medium">ID: ${studentProfile.id}</div>
+                </td>
+                <td class="px-6 py-4">
+                    <div class="font-semibold text-slate-800">Raw: ${score} / 60</div>
+                    <div class="text-xs text-slate-500 font-medium">Time Used: ${timeStr}</div>
+                </td>
+                <td class="px-6 py-4">
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${percent >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                        ${percent}% (${percent >= 50 ? 'PASS' : 'FAIL'})
+                    </span>
+                </td>
+                <td class="px-6 py-4 text-xs font-medium text-slate-500">
+                    ${new Date().toLocaleString()}
+                </td>
+            `;
+            tableBody.appendChild(newRow);
+        }
+
+        // EMAIL SENDER CONFIGURATION
+        function sendScoresByEmail() {
+            let correctCount = 0;
+            ASSESSMENT_DATA.forEach((item, idx) => {
+                if (studentAnswers[idx] === item.correctAnswer) correctCount++;
+            });
+            const percentScore = Math.round((correctCount / 60) * 100);
+            
+            const timeUsedSecs = (EXAM_DURATION_MINUTES * 60) - examTimeRemainingSeconds;
+            const useMins = Math.floor(timeUsedSecs / 60);
+            const useSecs = timeUsedSecs % 60;
+
+            // Generate detailed ASCII Report inside email
+            let emailSubject = `Grade 7 Math Assessment Result - ${studentProfile.name} (ID: ${studentProfile.id})`;
+            
+            let emailBody = `Grade 7 Mathematics Comprehensive Assessment Report\n`;
+            emailBody += `==============================================\n`;
+            emailBody += `Student Name : ${studentProfile.name}\n`;
+            emailBody += `Student ID   : ${studentProfile.id}\n`;
+            emailBody += `Final Score  : ${percentScore}% (${correctCount} of 60 correct)\n`;
+            emailBody += `Time Used    : ${useMins} minutes and ${useSecs} seconds\n`;
+            emailBody += `Submission   : ${new Date().toLocaleString()}\n`;
+            emailBody += `==============================================\n\n`;
+            emailBody += `DETAILED ITEM BREAKDOWN:\n`;
+            
+            ASSESSMENT_DATA.forEach((item, idx) => {
+                const sAns = studentAnswers[idx] || "Unattempted / skipped";
+                const isCorrect = studentAnswers[idx] === item.correctAnswer ? "CORRECT" : "WRONG";
+                emailBody += `Item ${idx+1}: ${item.text.substring(0, 60)}...\n`;
+                emailBody += `  - Selected Option: ${sAns}\n`;
+                emailBody += `  - Correct Option : ${item.correctAnswer}\n`;
+                emailBody += `  - Status         : ${isCorrect}\n\n`;
+            });
+
+            // Construct standard safe mailto URL
+            const mailtoUrl = `mailto:${TEACHER_EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            // Redirect user to device mail app safely
+            window.location.href = mailtoUrl;
+        }
+
+        // COMPILE INTERACTIVE REVIEW SECTION (ALL 60 QUESTIONS RE-EVALUATION)
+        function buildReviewSection() {
+            const container = document.getElementById("review-items-container");
+            container.innerHTML = "";
+
+            ASSESSMENT_DATA.forEach((item, idx) => {
+                const sAns = studentAnswers[idx];
+                const isCorrect = sAns === item.correctAnswer;
+                
+                const itemDiv = document.createElement("div");
+                itemDiv.className = `p-6 rounded-2xl border ${isCorrect ? 'border-emerald-100 bg-emerald-50/10' : sAns === null ? 'border-slate-200 bg-slate-50/20' : 'border-rose-100 bg-rose-50/10'} space-y-4`;
+
+                // Header status row inside single review item card
+                let statusHeader = "";
+                if (sAns === null) {
+                    statusHeader = `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fa-solid fa-eye-slash"></i> Skipped / ያልተመለሰ</span>`;
+                } else if (isCorrect) {
+                    statusHeader = `<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fa-solid fa-circle-check"></i> Correct / ትክክል</span>`;
+                } else {
+                    statusHeader = `<span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fa-solid fa-circle-xmark"></i> Incorrect / የተሳሳተ</span>`;
+                }
+
+                // Render options lists
+                let choicesHtml = "";
+                item.choices.forEach(ch => {
+                    let optionClasses = "border border-slate-200 bg-white ";
+                    let iconHtml = "";
+
+                    if (ch.value === item.correctAnswer) {
+                        optionClasses = "border-emerald-500 bg-emerald-50 text-slate-900 font-semibold";
+                        iconHtml = '<i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>';
+                    } else if (ch.value === sAns) {
+                        optionClasses = "border-rose-500 bg-rose-50 text-slate-900 font-semibold";
+                        iconHtml = '<i class="fa-solid fa-circle-xmark text-rose-600 text-sm"></i>';
+                    }
+
+                    choicesHtml += `
+                        <div class="p-3 rounded-xl flex items-center justify-between text-xs sm:text-sm ${optionClasses}">
+                            <span class="tex2jax_process"><strong>${ch.value}.</strong> ${ch.text}</span>
+                            <span>${iconHtml}</span>
+                        </div>
+                    `;
+                });
+
+                itemDiv.innerHTML = `
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">${item.part} - Item ${item.id}</span>
+                        ${statusHeader}
+                    </div>
+                    <p class="text-slate-900 font-bold text-sm sm:text-base tex2jax_process">${item.text}</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                        ${choicesHtml}
+                    </div>
+
+                    <div class="mt-4 p-4 bg-slate-100/50 rounded-xl border border-slate-200 text-xs sm:text-sm space-y-2">
+                        <div class="font-bold text-slate-700 flex items-center gap-1.5 mb-1">
+                            <i class="fa-solid fa-circle-info text-blue-600"></i>
+                            <span>Explanation / ማብራሪያ</span>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed tex2jax_process"><strong>English:</strong> ${item.explanationEn}</p>
+                        <p class="text-slate-600 leading-relaxed mt-1 border-t border-slate-200/50 pt-2 tex2jax_process"><strong>አማርኛ:</strong> ${item.explanationAm}</p>
+                    </div>
+                `;
+
+                container.appendChild(itemDiv);
+            });
+
+            // Re-render math notation using MathJax in results
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Pre-fetch speech voices when system loads
+        if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = () => {
+                // Instantly sync browser available voices
+                window.speechSynthesis.getVoices();
+            };
+        }
+    </script>
+</body>
+</html>
